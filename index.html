@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <title>தமிழ் பன்முனைத் தேர்வு</title>
+    <style>
+        body {
+            font-family: 'Latha', 'Arial', sans-serif;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .correct {
+            color: green;
+        }
+        .incorrect {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>தமிழ் பன்முனைத் தேர்வு (10 கேள்விகள்)</h1>
+    <form id="quizForm">
+        <!-- Question 1 -->
+        <p>1. தமிழ் நாட்டின் தலைநகர் என்ன?</p>
+        <input type="radio" name="q1" value="a"> சென்னை<br>
+        <input type="radio" name="q1" value="b"> மதுரை<br>
+        <input type="radio" name="q1" value="c"> கோயம்புத்தூர்<br>
+
+        <!-- Question 2 -->
+        <p>2. திருவள்ளுவர் எழுதிய நூல் என்ன?</p>
+        <input type="radio" name="q2" value="a"> சிலப்பதிகாரம்<br>
+        <input type="radio" name="q2" value="b"> திருக்குறள்<br>
+        <input type="radio" name="q2" value="c"> மணிமேகலை<br>
+
+        <!-- Question 3 -->
+        <p>3. தமிழ் மாதங்களில் முதலாவது எது?</p>
+        <input type="radio" name="q3" value="a"> சித்திரை<br>
+        <input type="radio" name="q3" value="b"> ஆவணி<br>
+        <input type="radio" name="q3" value="c"> மார்கழி<br>
+
+        <!-- Question 4 -->
+        <p>4. பாரதி ஏன் புகழப்படுகிறார்?</p>
+        <input type="radio" name="q4" value="a"> சினிமா இயக்குநர்<br>
+        <input type="radio" name="q4" value="b"> பாட்டுப் பாடகர்<br>
+        <input type="radio" name="q4" value="c"> கவிஞர் மற்றும் சுதந்திர போராளி<br>
+
+        <!-- Question 5 -->
+        <p>5. தமிழ் எழுத்துக்களின் எண்ணிக்கை என்ன?</p>
+        <input type="radio" name="q5" value="a"> 246<br>
+        <input type="radio" name="q5" value="b"> 247<br>
+        <input type="radio" name="q5" value="c"> 248<br>
+
+        <!-- Question 6 -->
+        <p>6. "அகவியல்" என்றால் என்ன?</p>
+        <input type="radio" name="q6" value="a"> பகுத்தறிவு<br>
+        <input type="radio" name="q6" value="b"> குடும்ப வாழ்க்கை<br>
+        <input type="radio" name="q6" value="c"> அரசியல்<br>
+
+        <!-- Question 7 -->
+        <p>7. கீழ்க்கண்டவைகளில் எது தமிழ் சங்க கால நூல்?</p>
+        <input type="radio" name="q7" value="a"> திருக்குறள்<br>
+        <input type="radio" name="q7" value="b"> புறநானூறு<br>
+        <input type="radio" name="q7" value="c"> கம்பராமாயணம்<br>
+
+        <!-- Question 8 -->
+        <p>8. "தாயே திருநங்கை" என்ற சொற்றொடர் யாரை குறிக்கிறது?</p>
+        <input type="radio" name="q8" value="a"> பாரதி<br>
+        <input type="radio" name="q8" value="b"> அன்னை தெரசா<br>
+        <input type="radio" name="q8" value="c"> பெசண்ட்<br>
+
+        <!-- Question 9 -->
+        <p>9. தமிழில் எத்தனை உயிரெழுத்துக்கள் உள்ளன?</p>
+        <input type="radio" name="q9" value="a"> 12<br>
+        <input type="radio" name="q9" value="b"> 18<br>
+        <input type="radio" name="q9" value="c"> 36<br>
+
+        <!-- Question 10 -->
+        <p>10. "காலத்தினாற் செய்யப்படுக" என்ற கூற்று யாருடையது?</p>
+        <input type="radio" name="q10" value="a"> திருவள்ளுவர்<br>
+        <input type="radio" name="q10" value="b"> கவிக்கோ<br>
+        <input type="radio" name="q10" value="c"> பாரதி<br>
+
+        <br><br>
+        <input type="button" value="சமர்ப்பிக்கவும்" onclick="checkAnswers()">
+    </form>
+
+    <div id="result"></div>
+
+    <script>
+        function checkAnswers() {
+            const answers = {
+                q1: "a",
+                q2: "b",
+                q3: "a",
+                q4: "c",
+                q5: "b",
+                q6: "b",
+                q7: "b",
+                q8: "b",
+                q9: "a",
+                q10: "a"
+            };
+
+            let score = 0;
+            let output = "<h2>முடிவுகள்:</h2>";
+
+            for (let i = 1; i <= 10; i++) {
+                const question = document.querySelector(`input[name="q${i}"]:checked`);
+                if (question) {
+                    if (question.value === answers[`q${i}`]) {
+                        score++;
+                        output += `<p><strong>கேள்வி ${i}:</strong> <span class="correct">சரி</span></p>`;
+                    } else {
+                        output += `<p><strong>கேள்வி ${i}:</strong> <span class="incorrect">தவறு</span> (சரி பதில்: ${answers[`q${i}`]})</p>`;
+                    }
+                } else {
+                    output += `<p><strong>கேள்வி ${i}:</strong> <span class="incorrect">பதில் தரப்படவில்லை</span> (சரி பதில்: ${answers[`q${i}`]})</p>`;
+                }
+            }
+
+            output += `<h3>மொத்த மதிப்பெண்: ${score} / 10</h3>`;
+            document.getElementById("result").innerHTML = output;
+        }
+    </script>
+</body>
+</html>
+
+
+
